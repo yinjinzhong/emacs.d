@@ -1458,17 +1458,18 @@ Focus on TAGNAME if it's not nil."
 ;;;###autoload
 (defun fastctags-nav-find-tag-name-default ()
   "Find tag at point."
-  (let (tag-name)
+  (let ((tag-name (find-tag-default)))
     (cond
      ((and fastctags-extra-json-files
            (string-match "[a-zA-Z]+\\(\\.[a-zA-Z]+\\)+"
-                         (setq tag-name (thing-at-point 'filename))))
-      tag-name)
+                         (thing-at-point 'filename)))
+      (thing-at-point 'filename))
 
-     ((and (memq major-mode fastctags-major-modes-to-strip-default-tag-name)
+     ((and (memq major-mode
+                 fastctags-major-modes-to-strip-default-tag-name)
            (string-match "^\\(`.*`\\|=.*=\\|~.*~\\|\".*\"\\|'.*'\\)$"
-                         (setq tag-name (find-tag-default))))
-      (setq tag-name (substring tag-name 1 (1- (length tag-name)))))
+                         tag-name))
+      (substring tag-name 1 (1- (length tag-name))))
 
      (t
       tag-name))))
